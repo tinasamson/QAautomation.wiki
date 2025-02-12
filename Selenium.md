@@ -55,10 +55,68 @@ python example.py
 If you use Python's unittest module as framework to write test cases then you need to import:
 ```
 import unittest
-from selenium import webdriver
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.common.by import By
+```
+After importing and creating the new chrome instance (see 2.how to creat first test)
+
+We need to create the first test case and we are going to use the unittest module for that. The only way to tell the unittest module that this is a test case is using Class that is inherited from unittest.TestCase.
+
+```
+class PythonOrgSearch(unittest.TestCase):
+```
+Inside this class we are going to create a setUp method for initialization and this method will get called before every test function in this test case class.
+
+```
+def setUp(self):
+    self.driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
 ```
 
+After this we create all the test cases we need, for example:
+```
+def test_example(self):
+```
+Here we include all the methods and assertions you need for this test case.
+
+We finish by a tearDown method. This method will get called after every test method and it is a place to do cleanup actions. For example:
+```
+def tearDown(self):
+    self.drive.close
+```
+
+The final lines are some boiler plate code to run the test suite:
+```
+if __name__ == "__main__":
+    unittest.main()
+```
 
 ## 3.2. Pytest
+
+### 3.2.1. Instalation
+Run the following command to install pytest:
+```
+pip install -U pytest
+```
+### 3.2.2. Integration
+Create a directory called "tests", inside this folder create an init file. Here we are going to create our tests.
+We create a new file with a method that calls our tests cases and then execute the test case we want. Example:
+```
+from tests.test_search import ExampleSearch
+
+def test_example():
+    driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
+    example_search = ExampleSearch(driver)
+    example_search.test_search()
+``` 
+
+and another file that contains a class with our tests cases. Example:
+```
+class ExampleSearch:
+    def __init__(self, driver):
+        self.driver = driver
+
+    def test_search(self):
+``` 
+
+Execute your test in the console like this:
+```
+pytest example.py
+```
