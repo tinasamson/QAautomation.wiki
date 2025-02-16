@@ -101,7 +101,82 @@ __Test coverage__: A metric in software testing that measures the amount of test
 ## Why do we do test coverage?
 * To find the areas in specified requirements which is not covered by our tests
 * To know where we need to create more test cases to increase our test coverage
-* To identify a quabtitative measure of test coverage, which is an indirect method for quality check
+* To identify a quantitative measure of test coverage, which is an indirect method for quality check
 * To identify meaningless test caes that do not increase coverage.
 
+# The seven testing principles
+1. Testing show the presence of defects, not their absence
+2. Exhaustive testing is impossible
+3. Early testing saves time and money
+4. Defect cluster together
+5. Beware of the pesticide paradox
+6. Testing is context dependent
+7. Abscence of error is a fallacy
+
+## How much testing is enough?
+Depens on the risk:
+-> The risk of missing important faults
+-> The risk of failure costs
+-> The risk of releasing untested or under-tested software
+-> The risk of losing credibility and market share
+-> The risk of missing a market window
+-> The risk of over-testing, ineffective testing
+
+## Risk information
+Is used to determine:
+-> What to test first
+-> What to test most
+-> Allocate the time available for testing by prioritizing testing
+-> What no to test
+-> How thoroughly to test each item
+
+__Test condition__: An item or event of component or system that could be verified by one or more test cases.
+__Test case__: A set of input, values, preconditions, expected results and post conditions, developed for a particular objective or test conditions.
+
+## Test Suite:
+* Allows you to categorize test procedures in such a way that they match your planning and analysis needs.
+* A test procedure can be adde to multiple test suites and test plans. Test suites are created which in turn can have any number of tests.
+* Are created based on the cycle or based on the scope. It can contain any type of tests, functional or non-functional.
+
+## The test process
+Various test activities, one should go through to do proper testing.
+The test process depends on many factors depending on the context.
+Test process in context:
+-> test activities and tasks
+-> test work products.
+-> Traceability between the test basis and test work products.
+
+__Test planning__: Were we define the objectives of testing, decide what to test, who will do the testing, how they will do the testing, etc...
+
+## Test Monitoring and Control
+* Test monitoring: Is the ongoing activity of comparing actual progress against the test plan using any test monitoring metrics defined in the test plan.
+* Test control: Taking any neccessary action to stay on track to meet the target.
+
+## Evaluating exit criteria
+-> During test monitoring and control, we evaluate the exit criteria.
+-> Evaluating exit criteria is the activity where test execution results are assessed against the defined objectives.
+
+## Test Analysis
+* It is concerned with the fine detail of knowing what to test and breaking it into fine testable elements that we called test conditions.
+* It is the activity during which general testing objectives are transformed into real test conditions.
+* During test analysis any information or documentation we have is analysed to identify testable features and define associated test conditions.
+
+__Test basis__: Is any sort of documentation that we can use as a reference or base to know what to test.
+
+## Test Analysis activities:
+* Analyzing and understanding any documentation that we will use for testing to make sure it is testable. Examples of test basis includes: 
+- Requirements specifications
+- Design and implementation information
+- The implementation of the component or system itself
+- risk analysis reports.
+- Evaluating the test basis and test items to identify defects of various types such as:
+ambiguities, omissions, inaccuracies, contradictions, inconsistencies, superfluous statements.
+
+After analyzing, understanding and evaluating the test basis, we should be able to:
+* Identify features and sets of features to be tested.
+Defining and prioritizing test conditions for each feature based on analysis of the test basis and considering functional, non-functional and structural characteristics, other business and technical factors and level of risks.
+
+## Test monitoring and control
+* Our goals is to reduce the likelihood of omitting important test conditions and to define more precise and accurate test conditions.
+* The application of black-box, white-box and experience based test techniques can be useful in the process of test analysis.
 
