@@ -22,4 +22,70 @@ It can help reduce the risk of failures during operation. Fixing defects contrib
 
 # Testing techniques:
 * Dynamimc testing: Execution of the component or system being tested with some test data. This requires that the software code is implemented and running. It means the bug are actually there and we are trying to find them.
-* Static testing: Strategy that prevents the bugs from appearing in the software. It doesn´t involve the execution of the component or system being tested (
+* Static testing: Strategy that prevents the bugs from appearing in the software. It doesn´t involve the execution of the component or system being tested (no code to execute or run). It involves techniques such as reviews of documents (requirements, user stories, etc..)
+
+Both dynamic and static testing can be used for achieving similar objectives. It provides information that can be used to improve the system being tested and the development and testing processes,
+
+## Who can use these techiniques?
+Anyone in the software life circle (devs, customer, and or system testers)
+
+## How testing contributes to the sucess of the software
+* By involving tester in requirements reviews on user stories refinements so defect can be detected and this reduces the risk of incorrect or untestable functionality being developed.
+* By working closely with system designers while it is designed can increase the understanding of the design and how to test it and can reduce the risk of design defects, anabeling test to be identified at an early stage.
+* By working with developers while the code is being developed can increase the understanding of the code and how to test it, this can reduce the risk of defects within the code and the tests.
+* By verify and validate the software prior to release can defect failures that might otherwise have been missed and support the process of removing the defects that causes the failure. Also called dynamic testing and this increases the likelihood that the software meets, stakeholders needs and satisfies requirements.
+
+__Dynamic testing__:
+-> Good test is one that finds a defect if there is one.
+-> A test that doesn´t find a defect has consumed resources but added "almost" no value
+
+## How to design tests to find defects?
+* Effective: By using proven documents test design techniques.
+* Efficient: Find the defect with the least effort, time, cost and resources.
+
+__Quality Assurance__ is typically for used on advance to proper processes in order to provide confidence that appropiate levels of quality will be achieved.
+__Work products__: When processes are carried out properly, the work products or the outputs created by those processes are generally of higher quality, which contributes to defect prevention.
+__Quality Control__: Involves test activities, that support the achievement of appropiate levels of quality. These test activities are part of the overal software development or maintenance process.
+
+Quality assurance supports proper testing.
+Testing contributes to the achievement of quality in a variety of ways
+
+__Quality management__: Includes both quality assurance and quality control among other activities.
+
+## Reasons for errors
+* Time pressure
+* Human fallibility
+* Inexperienced staff
+* Miscommunication
+* Complexity -> code, design, technologies, etc
+* Complex interfaces
+* New technologies
+
+## Defects
+Functional: For example defect because of miscalculations
+Non-functional: For example a sys tem that can't accept more than 1000 users at a specific time.
+
+With testing we ensure that key functional and non-functional requirement are examined before release and defects are reported to the devs to fix.
+We measure the quality of software in terms of the number of defects found, the test run, and the system covered by the tests.
+
+### Do you think testing increases the quality of the software?
+No, testing gives confidence in the quality of the software and the quality increases when defects are fixed.
+
+## Failure
+* Caused by defects in the code.
+* Caused by environmental conditions -> defects in firmware due to pollotion, radiation, etc.
+
+## False positive vs False negative
+
+We did something wrong (False) -> NEGATIVE: We didn´t find defect -> test that don't detect defects -> More dangerous and lead to a severe problem after release
+
+We did something wrong (False) -> POSITIVE:  We thought we found a defect -> Aren't actually defects, it is a bad bug report
+
+The root cause of defects are the first action or conditions that contributed to creating the defects
+
+__Analize defects__: Identify root causes, so that we can reduce the occurrence of similar defects in the future.
+
+## Testing vs debugging
+__testing__: Executing test can show failures that are caused by defects.
+
+
