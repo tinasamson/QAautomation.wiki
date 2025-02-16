@@ -204,8 +204,27 @@ Answers the question: "Do we now have everything in place to run the tests?"
 
 # Test design, test analysis and test implementation
 
-| Test conditions | Test analysis|
-| Test cases | Test design |
-| Test procedures | Test implementation|
+Test conditions -> Test analysis
+Test cases -> Test design 
+Test procedures -> Test implementation
 
 We create test conditions in test analysis and those test conditions grow into test cases in test design and we put the steps to create the test procedures in test implementation.
+
+Design the data -> Test design
+Implement the data -> Test implementation
+
+Test cases can´t be test cases without data.
+
+# Test execution
+-> test suites are run in accordance with the test execution schedule
+-> As test are run, their outcome, the actual results need to be logged and compared to the expected results.
+-> Whenever there is a discrepancy between the expected and actual results, test incident (bug report) should be raised to trigger an investigation.
+
+## Activities
+* Keeping a log of testing activities, including the outcome (pass/fail) and the versions of software, data and tools while recording the ID's and versions of the test items or test object, test tool and test ware we used in running the tests.
+* Running test cases in the determined order manually or using test automation tools.
+* Comparing actual results with expected results.
+* Analyzing anomalies to establish their likely causes.
+* Reporting defects based on the failures observed with as much information as possible and communicate them to the developer to try and fix them.
+* Retest or repeat test activities to confirm that the bug was actually fixed which is called confirmation testing.
+* Verifying and updating bi-derectional traceability between the test basis, test conditions, test cases, test procedures and test results.
