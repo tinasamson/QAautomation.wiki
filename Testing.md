@@ -180,3 +180,32 @@ Defining and prioritizing test conditions for each feature based on analysis of 
 * Our goals is to reduce the likelihood of omitting important test conditions and to define more precise and accurate test conditions.
 * The application of black-box, white-box and experience based test techniques can be useful in the process of test analysis.
 
+## Test design
+* The test conditions are elaborted into high-level test cases, sets of high-level test cases and other testware.
+* Test analysis answers the question "what to test?" while test design answers the question "How to test"
+### Activities
+* Designing and prioritizing test cases and sets of test cases.
+* Identifying necessary test data to support test conditions and test cases.
+* Designing the test environment and identifying any requiered infrastructure and tools.
+* Capturing bi-directional traceability between the test basis, test conditions, test cases and test procedures.
+
+Test design also result in the identification of similar types of defects in the test basis and the identificaction of defects is an important potential benefit.
+
+## Test implementation
+Answers the question: "Do we now have everything in place to run the tests?"
+
+### Activities
+* Developing and prioritizing test procedures, and potentially creating automated test scripts.
+* Creating test suites from the test procedures and automated test scripts.
+* Arraging the test suites within a test execution schedule in a way that results in efficient test execution.
+* Building the test environment
+* Prepare and implement test data and to ensure it is properly loaded in the test environment.
+* Verifying and updating bi-directional traceability between the test basis, test conditions, test cases, test procedures, and test suites.
+
+# Test design, test analysis and test implementation
+
+| Test conditions | Test analysis|
+| Test cases | Test design |
+| Test procedures | Test implementation|
+
+We create test conditions in test analysis and those test conditions grow into test cases in test design and we put the steps to create the test procedures in test implementation.
