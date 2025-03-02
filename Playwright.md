@@ -38,3 +38,5 @@ To run the tests in debug mode:
 ```
 npx playwright test --debug
 ```
+# 2. How to write your first test
+All test files have .spec.js extension 
