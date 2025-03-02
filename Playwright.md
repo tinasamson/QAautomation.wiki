@@ -39,4 +39,22 @@ To run the tests in debug mode:
 npx playwright test --debug
 ```
 # 2. How to write your first test
-All test files have .spec.js extension 
+All test files have .spec.js extension. In this test we have to import one module:
+```
+const {test} = requiere('@playwright/test');
+```
+These test are executed in playwright environment that launches the browser and provides a fresh page to each test.
+So to start a new test, we create a test function that takes two arguments. The first one is your actual test case name and the second argument is the function and is were you will write the code.
+
+```
+test("Test example", function(){
+//playwright code ->
+});
+```
+## 2.1. Async Await 
+Because javascript is asynchronous we use await so that every step is executed. When we use this we have to change the function to async function, like this:
+```
+test("Test example", async function(){
+await();
+});
+```
