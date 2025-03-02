@@ -1,1 +1,1 @@
-# 1. Instalation
+# 1. How to start: Instalation and execution
