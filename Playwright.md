@@ -15,7 +15,7 @@ Then playwright would create all the files and folders you need. The folder stru
 - package.json
 - playwright.config.js
 ```
-Were playwright.config.js is your test runner/configuration for your entire test project.
+Were playwright.config.js is your configuration file for your entire test project.
 
 ## 1.2. Usefull commands:
 For running the end-to-end tests:
