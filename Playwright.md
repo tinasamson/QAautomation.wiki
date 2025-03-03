@@ -43,14 +43,15 @@ All test files have .spec.js extension. In this test we have to import one modul
 ```
 const {test} = requiere('@playwright/test');
 ```
-These test are executed in playwright environment that launches the browser and provides a fresh page to each test.
-So to start a new test, we create a test function that takes two arguments. The first one is your actual test case name and the second argument is the function and is were you will write the code.
+These tests are executed in playwright environment that launches the browser and provides a fresh page to each test.
+So to start a new test, we create a test function that takes two arguments. The first one is your actual test case name and the second argument is the function and is were you will write the code. To only run one test case: _test.only()_
 
 ```
 test("Test example", function(){
 //playwright code ->
 });
 ```
+
 ## 2.1. Async Await 
 Because javascript is asynchronous we use await so that every step is executed. When we use this we have to change the function to async function, like this:
 ```
@@ -64,14 +65,21 @@ await();
 ```
 export default defineConfig({
   testDir: './tests',
-  timeout: 40 *1000,
+  timeout: 40 * 1000,
+  expect: {
+    timeout: 40 * 1000,
+  },
   use: {
-
+    browserName: 'chromium',
+    headless: true,
   },
 });
 ```
 **testDir:** the directory were your test are.
-**timeout:** The default is 30 seconds it is going to wait for an element to load.
+**timeout:** The default is 30 seconds it is going to wait for a locator or component.
+**expect:** The timeout for assertion validations. The default is also 30 seconds.
+**use:** Is for the browser information.
+**use.headless: **The input can be true or false. False -> the browser would be invoked
 
 ## 2.3. Browser context and page fixtures
 
@@ -94,9 +102,12 @@ test("Test example", async ({browser})=>{
 The page fixture can be send into the function as a parameter inside the curly braces:
 ```
 test("Test example", async ({page})=>{
-  
   await page.goto("www.example.com");
 });
 ```
 
-
+# 3. Assertions
+To use expect we have to import it like this:
+```
+const {test, expect} = require('@playwright/test');
+```
