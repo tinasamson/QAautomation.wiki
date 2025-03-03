@@ -60,11 +60,24 @@ await();
 ```
 **NOTE:** If the function does not have a name then it is an anonymous function, so instead of writing _function()_, you can write _()=>_
 
-## 2.2. Browser context and page fixtures
+## 2.2. Configuration file
+```
+export default defineConfig({
+  testDir: './tests',
+  timeout: 40 *1000,
+  use: {
+
+  },
+});
+```
+**testDir:** the directory were your test are.
+**timeout:** The default is 30 seconds it is going to wait for an element to load.
+
+## 2.3. Browser context and page fixtures
 
 Browser is a fixture that comes as default with playwright module and is globally available. To use it we have to send it as an parameter of your test function. To let the function know you are going to use playwright fixture we have to wrap between curly braces.
 
-### 2.2.1. Browser context
+### 2.3.1. Browser context
 
 **newContext():** To open one fresh and new instance of browser we are going to use the context method of the browser fixture.
 **newPage():** It create a new page inside your browser.
@@ -77,7 +90,7 @@ test("Test example", async ({browser})=>{
 });
 ```
 
-### 2.2.2. Page fixture
+### 2.3.2. Page fixture
 The page fixture can be send into the function as a parameter inside the curly braces:
 ```
 test("Test example", async ({page})=>{
