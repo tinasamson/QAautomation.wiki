@@ -38,7 +38,7 @@ To run the tests in debug mode:
 ```
 npx playwright test --debug
 ```
-# 2. How to write your first test
+# 2. Structure of the tests
 All test files have .spec.js extension. In this test we have to import one module:
 ```
 const {test} = requiere('@playwright/test');
@@ -58,3 +58,32 @@ test("Test example", async function(){
 await();
 });
 ```
+**NOTE:** If the function does not have a name then it is an anonymous function, so instead of writing _function()_, you can write _()=>_
+
+## 2.2. Browser context and page fixtures
+
+Browser is a fixture that comes as default with playwright module and is globally available. To use it we have to send it as an parameter of your test function. To let the function know you are going to use playwright fixture we have to wrap between curly braces.
+
+### 2.2.1. Browser context
+
+**newContext():** To open one fresh and new instance of browser we are going to use the context method of the browser fixture.
+**newPage():** It create a new page inside your browser.
+**goto():** Navigate to the desired url.
+```
+test("Test example", async ({browser})=>{
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto("www.example.com");
+});
+```
+
+### 2.2.2. Page fixture
+The page fixture can be send into the function as a parameter inside the curly braces:
+```
+test("Test example", async ({page})=>{
+  
+  await page.goto("www.example.com");
+});
+```
+
+
