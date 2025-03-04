@@ -136,3 +136,13 @@ await page.locator("#username")
 await page.locator("#username")fill("username");
 await page.locator(".btn").click();
 ```
+## 4.3. Locators with multiple elements
+When a locator has multiple elements then we use:
+**nth():** to select which element of the array you want (remember an array always starts with cero).
+**first():** to select the first element of the array.
+**last():** to select the last element of the array.
+```
+await page.locator("div.block h4").first();
+await page.locator("div.block h4").nth(1);
+await page.locator("div.block h4").last();
+```
