@@ -111,3 +111,28 @@ To use expect we have to import it like this:
 ```
 const {test, expect} = require('@playwright/test');
 ```
+**expect(locator).toContainText('string'):** Validate that the text of a locator contains this string.
+
+
+# 4. Basic methods
+
+## 4.1. CSS selector
+In playwright you can use CSS selector or xpath to identify an element.
+
+```
+await page.locator("#username")
+```
+
+**id:** tagname#id or #id
+**Class:** tagname.class or .class
+**CSS based attribute:** [attribute='value']
+**CSS traversing parent to child:** parenttagname >> childtagname
+**Locator based on text:** text=''
+
+## 4.2. Type into elements
+**fill():** method is used to enter something in the edit boxes (type method is deprecated).
+**click():** method is used to click on a button.
+```
+await page.locator("#username")fill("username");
+await page.locator(".btn").click();
+```
