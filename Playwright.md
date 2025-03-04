@@ -146,3 +146,11 @@ await page.locator("div.block h4").first();
 await page.locator("div.block h4").nth(1);
 await page.locator("div.block h4").last();
 ```
+### 4.3.1 Wait dynamicaly to load multiple elements
+waitForLoadState(): It will wait till it finish loading the domcontentloaded, load or the networkidle. For the networkidle, it will wait till the network come to idle state. This can be flaky
+waitFor(): It is going to wait for an element to load
+
+```
+await page.waitForLoadState("networkidle");
+await page.locator("#btn").first().waitFor();
+```
