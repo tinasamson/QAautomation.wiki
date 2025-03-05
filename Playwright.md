@@ -75,11 +75,11 @@ export default defineConfig({
   },
 });
 ```
-**testDir:** the directory were your test are.
-**timeout:** The default is 30 seconds it is going to wait for a locator or component.
-**expect:** The timeout for assertion validations. The default is also 30 seconds.
-**use:** Is for the browser information.
-**use.headless: **The input can be true or false. False -> the browser would be invoked
+**testDir:** the directory were your test are.  
+**timeout:** The default is 30 seconds it is going to wait for a locator or component.  
+**expect:** The timeout for assertion validations. The default is also 30 seconds.  
+**use:** Is for the browser information.  
+**use.headless: **The input can be true or false. False -> the browser would be invoked  
 
 ## 2.3. Browser context and page fixtures
 
@@ -87,9 +87,9 @@ Browser is a fixture that comes as default with playwright module and is globall
 
 ### 2.3.1. Browser context
 
-**newContext():** To open one fresh and new instance of browser we are going to use the context method of the browser fixture.
-**newPage():** It create a new page inside your browser.
-**goto():** Navigate to the desired url.
+**newContext():** To open one fresh and new instance of browser we are going to use the context method of the browser fixture.  
+**newPage():** It create a new page inside your browser.  
+**goto():** Navigate to the desired url.  
 ```
 test("Test example", async ({browser})=>{
   const context = await browser.newContext();
@@ -111,12 +111,12 @@ To use expect we have to import it like this:
 ```
 const {test, expect} = require('@playwright/test');
 ```
-**expect(locator).toContainText('string'):** Validate that the text of a locator contains this string.
-**expect(locator).toBeChecked():** Ensures the [locator points to a checked input.
-**expect(locator).isChecked():** Returns whether the element is checked.
-**expect(value).toBeFalsy():** Ensures that value is false in a boolean context
-**expect(value).toBeTruthy():** Ensures that value is true in a boolean context
-**expect(locator).toHaveAttribute(name, options):** Ensures the locator points to an element with given attribute.
+**expect(locator).toContainText('string'):** Validate that the text of a locator contains this string.  
+**expect(locator).toBeChecked():** Ensures the [locator points to a checked input.  
+**expect(locator).isChecked():** Returns whether the element is checked.  
+**expect(value).toBeFalsy():** Ensures that value is false in a boolean context  
+**expect(value).toBeTruthy():** Ensures that value is true in a boolean context  
+**expect(locator).toHaveAttribute(name, options):** Ensures the locator points to an element with given attribute.  
 
 ## 3.1. Async await with assertions
 When an action is happening inside the expect then we have to use await
@@ -140,25 +140,25 @@ await page.locator("#username")
 **Locator based on text:** text=''  
 
 ## 4.2. Type into elements
-**fill():** method is used to enter something in the edit boxes (type method is deprecated).
-**click():** method is used to click on a button.
+**fill():** method is used to enter something in the edit boxes (type method is deprecated).  
+**click():** method is used to click on a button.  
 ```
 await page.locator("#username")fill("username");
 await page.locator(".btn").click();
 ```
 ## 4.3. Locators with multiple elements
 When a locator has multiple elements then we use:
-**nth():** to select which element of the array you want (remember an array always starts with cero).
-**first():** to select the first element of the array.
-**last():** to select the last element of the array.
+**nth():** to select which element of the array you want (remember an array always starts with cero).  
+**first():** to select the first element of the array.  
+**last():** to select the last element of the array.  
 ```
 await page.locator("div.block h4").first();
 await page.locator("div.block h4").nth(1);
 await page.locator("div.block h4").last();
 ```
 ### 4.3.1 Wait dynamicaly to load multiple elements
-waitForLoadState(): It will wait till it finish loading the domcontentloaded, load or the networkidle. For the networkidle, it will wait till the network come to idle state. This can be flaky
-waitFor(): It is going to wait for an element to load
+**waitForLoadState():** It will wait till it finish loading the domcontentloaded, load or the networkidle. For the networkidle, it will wait till the network come to idle state. This can be flaky.  
+**waitFor(): **It is going to wait for an element to load.  
 
 ```
 await page.waitForLoadState("networkidle");
