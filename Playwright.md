@@ -56,7 +56,7 @@ test("Test example", function(){
 Because javascript is asynchronous we use await so that every step is executed. When we use this we have to change the function to async function, like this:
 ```
 test("Test example", async function(){
-await();
+await ;
 });
 ```
 **NOTE:** If the function does not have a name then it is an anonymous function, so instead of writing _function()_, you can write _()=>_
@@ -112,7 +112,17 @@ To use expect we have to import it like this:
 const {test, expect} = require('@playwright/test');
 ```
 **expect(locator).toContainText('string'):** Validate that the text of a locator contains this string.
+**expect(locator).toBeChecked():** Ensures the [locator points to a checked input.
+**expect(locator).isChecked():** Returns whether the element is checked.
+**expect(value).toBeFalsy():** Ensures that value is false in a boolean context
+**expect(value).toBeTruthy():** Ensures that value is true in a boolean context
+**expect(locator).toHaveAttribute(name, options):** Ensures the locator points to an element with given attribute.
 
+## 3.1. Async await with assertions
+When an action is happening inside the expect then we have to use await
+```
+expect(await page.locator(locator).isChecked()).toBeFalsy();
+```
 
 # 4. Basic methods
 
@@ -153,4 +163,26 @@ waitFor(): It is going to wait for an element to load
 ```
 await page.waitForLoadState("networkidle");
 await page.locator("#btn").first().waitFor();
+```
+## 4.4. UI components
+### 4.4.1. Dropdowns
+```
+const dropdown = page.locator(locator);
+// Single selection matching the value or label
+await dropdown.selectOption('blue');
+
+// single selection matching the label
+await dropdown.selectOption({ label: 'Blue' });
+
+// multiple selection
+await dropdown.selectOption(['red', 'green', 'blue']);
+```
+### 4.4.2. Radio buttons and checkboxes
+```
+await page.locator(locator).last().click();
+```
+To uncheck a checkbox we use:
+
+```
+await page.locator(locator).uncheck();
 ```
