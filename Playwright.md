@@ -133,11 +133,11 @@ In playwright you can use CSS selector or xpath to identify an element.
 await page.locator("#username")
 ```
 
-**id:** tagname#id or #id
-**Class:** tagname.class or .class
-**CSS based attribute:** [attribute='value']
-**CSS traversing parent to child:** parenttagname >> childtagname
-**Locator based on text:** text=''
+**id:** tagname#id or #id  
+**Class:** tagname.class or .class  
+**CSS based attribute:** [attribute='value']  
+**CSS traversing parent to child:** parenttagname >> childtagname  
+**Locator based on text:** text=''  
 
 ## 4.2. Type into elements
 **fill():** method is used to enter something in the edit boxes (type method is deprecated).
