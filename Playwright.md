@@ -186,3 +186,18 @@ To uncheck a checkbox we use:
 ```
 await page.locator(locator).uncheck();
 ```
+### 4.4.3. Childs windows
+If you click on a link that opens a new page in the browser, there is one way to handle that in playwright. So after clicking on the link that opens a new page, we have to use the context method **waitForEvent()**. This method waits for pages to open in the background and if a new page opens in the background it returns the new page variable. This method should be in listening stage before you perform any operation of opening the page so that it will catch the event and give you the new page.
+```
+test("Test example", async ({browser})=>{
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto("www.example.com");
+  const linkNewPage = await page.locator("href=['www.google.com']");
+  const [newPage] = await promise.all([
+  context.waitForEvent('page'),
+  linkNewPage.click();
+  ])
+});
+```
+Promise.all(): is used to wrap steps in one array that need to be executed parallelly. It will come out of this array only after all steps in this promise are fulfilled (in iteration).
