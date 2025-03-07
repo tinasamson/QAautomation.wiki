@@ -201,3 +201,42 @@ test("Test example", async ({browser})=>{
 });
 ```
 Promise.all(): is used to wrap steps in one array that need to be executed parallelly. It will come out of this array only after all steps in this promise are fulfilled (in iteration).
+
+# 5. Debug, codegen and report tools
+## 5.1. Playwright inspector
+To open the inspector:
+```
+npx playwright test --debug
+```
+
+It will run your test and open an new window with the inspector were you can debug step by step your script.
+
+## 5.2. Codegen tool
+To open codegen tool:
+```
+npx playwright test codegen https://www.google.com
+```
+This will open a browser with google and also the inspector with the generated code to go to google. If you click manualy on different elements, it will create automatically the code.
+
+## 5.3. Reports
+Go to the configuration file and add the screenshot key:
+```
+  use: {
+    browserName: 'chromium',
+    headless: false,
+    screenshot: 'on',
+    trace: 'on',
+  },
+```
+This will create a screenshot for every step.
+The trace key is to get a detailed report each step execution with complete logs.  
+
+When running our test, it will generate an html report. There you can see step by step all the screenshots and there is a trace section. When downloading the trace file, you can open that zip file in the [trace viewer](https://trace.playwright.dev/). 
+It will create a new folder called test-results, there you can find the trace zip and   
+ 
+**Playwright Trace Viewer** is a GUI tool that helps you explore recorded Playwright traces after the script has run. Traces are a great way for debugging your tests when they fail on CI.
+
+If I only want to generate screenshots and trace files for the tests that have failures then we need to change the trace key in our config file:
+```
+ trace: 'retain-on-failure',
+```
