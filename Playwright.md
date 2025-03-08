@@ -137,11 +137,20 @@ await page.locator("#username")
 **Class:** tagname.class or .class  
 **CSS based attribute:** [attribute='value']  
 **CSS traversing parent to child:** parenttagname >> childtagname  
-**Locator based on text:** text=''  
+**Locator based on text:** "text= string"
 
-## 4.2. Type into elements
+Playwright adds custom pseudo-classes like :visible, :has-text(), :has(), :is(), :nth-match() and more.
+```
+await page.locator("h3:has-text('Hello world')");
+```
+
+## 4.2. Interact with elements
 **fill():** method is used to enter something in the edit boxes (type method is deprecated).  
 **click():** method is used to click on a button.  
+**count():** method that tells you how many items there are present.
+**textContent():** Method to get the text from that element.
+**isVisible():** Returns whether the element is visible.
+waitFor(): Wait until that items are loaded.
 ```
 await page.locator("#username")fill("username");
 await page.locator(".btn").click();
@@ -177,6 +186,13 @@ await dropdown.selectOption({ label: 'Blue' });
 // multiple selection
 await dropdown.selectOption(['red', 'green', 'blue']);
 ```
+#### 4.4.1.1. Handling auto suggestive dropdown
+**pressSequentially()** is used to press keys one by one if there is a special keyboard handeling.
+```
+await locator.pressSequentially("Ar");
+```
+
+
 ### 4.4.2. Radio buttons and checkboxes
 ```
 await page.locator(locator).last().click();
@@ -201,6 +217,7 @@ test("Test example", async ({browser})=>{
 });
 ```
 Promise.all(): is used to wrap steps in one array that need to be executed parallelly. It will come out of this array only after all steps in this promise are fulfilled (in iteration).
+
 
 # 5. Debug, codegen and report tools
 ## 5.1. Playwright inspector
