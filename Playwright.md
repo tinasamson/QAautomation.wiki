@@ -111,7 +111,8 @@ To use expect we have to import it like this:
 ```
 const {test, expect} = require('@playwright/test');
 ```
-**expect(locator).toContainText('string'):** Validate that the text of a locator contains this string.  
+**expect(locator).toContainText('string'):** Validate that the text of a locator contains this string. 
+**expect(locator).toHaveText('string'):** Validate that the text of a locator has this string.   
 **expect(locator).toBeChecked():** Ensures the [locator points to a checked input.  
 **expect(locator).isChecked():** Returns whether the element is checked.  
 **expect(value).toBeFalsy():** Ensures that value is false in a boolean context  
