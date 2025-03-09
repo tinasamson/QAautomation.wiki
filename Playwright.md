@@ -145,13 +145,23 @@ Playwright adds custom pseudo-classes like :visible, :has-text(), :has(), :is(),
 await page.locator("h3:has-text('Hello world')");
 ```
 
+### 4.1.1. Special locators
+**getByLabel():** Allows to locate input elements by the text of the associated <label> aria-labelledby or aria-label attribute.
+**getByPlaceholder():** Allows to locate input elements by the placeholder text.
+**getByRole():** Allows locating elements by their ARIA role, ARIA attributes and accessible name.
+**getByText():** Allows locating elements that contain given text.
+
+```
+await page.getByRole("button", {name: 'submit'});
+```
+
 ## 4.2. Interact with elements
 **fill():** method is used to enter something in the edit boxes (type method is deprecated).  
 **click():** method is used to click on a button.  
 **count():** method that tells you how many items there are present.
 **textContent():** Method to get the text from that element.
 **isVisible():** Returns whether the element is visible.
-waitFor(): Wait until that items are loaded.
+**waitFor():** Wait until that items are loaded.
 ```
 await page.locator("#username")fill("username");
 await page.locator(".btn").click();
@@ -258,3 +268,5 @@ If I only want to generate screenshots and trace files for the tests that have f
 ```
  trace: 'retain-on-failure',
 ```
+## 5.4. UI tools
+UI Mode lets you explore, run, and debug tests with a time travel experience complete with a watch mode. All test files are displayed in the testing sidebar, allowing you to expand each file and describe block to individually run, view, watch, and debug each test.
