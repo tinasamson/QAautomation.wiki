@@ -156,25 +156,34 @@ await page.getByRole("button", {name: 'submit'});
 ```
 ## 4.2. Methods for interacting with elements and browser
 ### 4.2.1. Interact with elements
-**fill():** method is used to enter something in the edit boxes (type method is deprecated).  
-**click():** method is used to click on a button.  
-**count():** method that tells you how many items there are present.
-**textContent():** Method to get the text from that element.
-**isVisible():** Returns whether the element is visible.
-**waitFor():** Wait until that items are loaded.
-**toBeVisible():** Method used to verify if an element is visible.
-**toBeHidden():** Method used to verify if an element is hidden.
+**fill():** method is used to enter something in the edit boxes (type method is deprecated).   
+**click():** method is used to click on a button.    
+**count():** method that tells you how many items there are present.  
+**textContent():** Method to get the text from that element.  
+**isVisible():** Returns whether the element is visible.  
+**waitFor():** Wait until that items are loaded.  
+**toBeVisible():** Method used to verify if an element is visible.  
+**toBeHidden():** Method used to verify if an element is hidden.  
+**hover:** method hovers over the element.  
 ```
 await page.locator("#username")fill("username");
 await page.locator(".btn").click();
 ```
 
 ### 4.2.2. Interact with browser
-**goBack():** It will go back to the last redirect if possible.
-**goForward():** It will go forward to the last redirect if possible
+**goBack():** It will go back to the last redirect if possible.  
+**goForward():** It will go forward to the last redirect if possible  
+**on():** Method to listen for events so it will emit when it occured. Used to handle dialog/popups  
+frameLocator(): this method will enter the iframe and allow selecting elements in that iframe
 ```
 await page.goBack();
 await page.goForward();
+
+await page.on("dialog", dialog => dialog.accept()),
+page.on("dialog", dialog => dialog.dismiss()),
+
+const framePage = page.frameLocator("#iframe");
+await framePage.locator("#btn").click();
 ```
 
 ## 4.3. Locators with multiple elements
