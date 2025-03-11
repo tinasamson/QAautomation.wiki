@@ -154,18 +154,29 @@ await page.locator("h3:has-text('Hello world')");
 ```
 await page.getByRole("button", {name: 'submit'});
 ```
-
-## 4.2. Interact with elements
+## 4.2. Methods for interacting with elements and browser
+### 4.2.1. Interact with elements
 **fill():** method is used to enter something in the edit boxes (type method is deprecated).  
 **click():** method is used to click on a button.  
 **count():** method that tells you how many items there are present.
 **textContent():** Method to get the text from that element.
 **isVisible():** Returns whether the element is visible.
 **waitFor():** Wait until that items are loaded.
+**toBeVisible():** Method used to verify if an element is visible.
+**toBeHidden():** Method used to verify if an element is hidden.
 ```
 await page.locator("#username")fill("username");
 await page.locator(".btn").click();
 ```
+
+### 4.2.2. Interact with browser
+**goBack():** It will go back to the last redirect if possible.
+**goForward():** It will go forward to the last redirect if possible
+```
+await page.goBack();
+await page.goForward();
+```
+
 ## 4.3. Locators with multiple elements
 When a locator has multiple elements then we use:
 **nth():** to select which element of the array you want (remember an array always starts with cero).  
@@ -202,7 +213,6 @@ await dropdown.selectOption(['red', 'green', 'blue']);
 ```
 await locator.pressSequentially("Ar");
 ```
-
 
 ### 4.4.2. Radio buttons and checkboxes
 ```
