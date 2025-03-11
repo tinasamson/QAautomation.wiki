@@ -289,3 +289,5 @@ If I only want to generate screenshots and trace files for the tests that have f
 ```
 ## 5.4. UI tools
 UI Mode lets you explore, run, and debug tests with a time travel experience complete with a watch mode. All test files are displayed in the testing sidebar, allowing you to expand each file and describe block to individually run, view, watch, and debug each test.
+
+# 6. API testing
