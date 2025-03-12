@@ -51,6 +51,9 @@ test("Test example", function(){
 //playwright code ->
 });
 ```
+There are also specific test functions that you can use:
+**beforeEach():** Execute this code before each test.  
+**beforeAll():** Execute this code only one before all tests.  
 
 ## 2.1. Async Await 
 Because javascript is asynchronous we use await so that every step is executed. When we use this we have to change the function to async function, like this:
@@ -291,3 +294,21 @@ If I only want to generate screenshots and trace files for the tests that have f
 UI Mode lets you explore, run, and debug tests with a time travel experience complete with a watch mode. All test files are displayed in the testing sidebar, allowing you to expand each file and describe block to individually run, view, watch, and debug each test.
 
 # 6. API testing
+Before starting with the API testing, we have to call the request object. Then you can be able to call API and work with the responses
+```
+const {test, expect, request} = require('@playwright/test');
+```
+
+To open a new context session and make a post call. After that we have to grab the response body using json(). To use the objects from this json -> responseJson.object:
+```
+test.beforeAll( async ()=>{
+  const apiContext = await request.newContext();
+  const response = await apiContext.post(url, data: data);
+  const responseJson = response.json();
+  const token = responseJson.token;
+})
+```
+**Note:** data would be an object, like the payload -> {user: "test"}.
+
+## 6.1. api assertions
+**expect(response.ok()).toBeTruthy:** Checks whether the response you got is success.  
