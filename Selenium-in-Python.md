@@ -53,6 +53,26 @@ python example.py
 maximize_window() : Is to maximize the window
 title : To know the title of the page (tab)
 current_url : To get the url
+## 3.1. Locators:
+### 3.1.1. ID
+```
+driver.find_element(By.ID, "button") # in html id="button"
+```
+### 3.1.2. Name
+```
+driver.find_element(By.NAME, "email") # in html name="email"
+```
+### 3.1.3. CSS selector
+```
+driver.find_element(By.CSS_SELECTOR, "input[data="element1"]) # in html <input data="element1"></input>
+```
+### 3.1.4. Xpath
+//tagname[@attribute='value'] for example //input[@data='element1']
+```
+driver.find_element(By.XPATH, "//input[@data='element1']")
+```
+### 3.1.5. Classname
+### 3.1.6. Linktext
 
 # 4. Frameworks
 ## 4.1. Unittests
