@@ -69,12 +69,14 @@ driver.find_element(By.NAME, "email") # in html name="email"
 ```
 ### 3.1.3. CSS selector
 tagname[attribute='value'] for example input[data='element1']
+for multiple elements you can use nth-child() for example: form div:nth-child(2) input
 ```
 driver.find_element(By.CSS_SELECTOR, "input[data="element1"]) # in html <input data="element1"></input>
 ```
 ### 3.1.4. Xpath
 //tagname[@attribute='value'] for example //input[@data='element1']
 for multiple element you can choose one by using the index: //input[@data='element1'][1]
+To find text: //buton[text()='Continue']
 ```
 driver.find_element(By.XPATH, "//input[@data='element1']")
 ```
@@ -83,10 +85,30 @@ driver.find_element(By.XPATH, "//input[@data='element1']")
 driver.find_element(By.CLASS_NAME, "alert-success")  #in html: <div class="alert-success">
 ```
 ### 3.1.6. Linktext
+```
+driver.find_element(By.LINK_TEXT, "Forgot password")  #in html: <a href="">Forgot password</a>
+```
 
-
-## 3.2 Assertions
-
+## 3.2 Dropdown
+### 3.2.1. Static dropdown
+You can use Select for static dropdowns and when the HTML has <Select></select>
+```
+for selenium.webdriver.support.select.Select import Select
+dropdown = Select(driver.find_element(By.ID, "dropdown1"))
+dropdown.select_by_index(1)      # it is going to select the second element of the dropdown
+dropdown.select_by_visible_text("Women")      # To select any option based on the text
+dropdown.select_by_value()    # to select from a value attribute for example <option value="age"></option>
+```
+### 3.2.2. Dynamic dropdown
+```
+driver.find_element(By.ID, "autosuggest").send_keys("Arg")
+sleep.time(2)    # import time
+countries = driver.find_elements(By.CLASS_NAME, "li.menu-items a") #To get all the elements in the dropdown
+for country in countries:
+  if country.text == "Argentina":
+    country.click()
+    break
+```
 
 # 4. Frameworks
 ## 4.1. Unittests
