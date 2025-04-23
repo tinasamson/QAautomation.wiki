@@ -53,6 +53,11 @@ python example.py
 maximize_window() : Is to maximize the window
 title : To know the title of the page (tab)
 current_url : To get the url
+send_keys(): To type something in a input.
+click(): To click on an element.
+text: To get the text of an element.
+clear(): To delete any text in an input
+
 ## 3.1. Locators:
 ### 3.1.1. ID
 ```
@@ -63,16 +68,25 @@ driver.find_element(By.ID, "button") # in html id="button"
 driver.find_element(By.NAME, "email") # in html name="email"
 ```
 ### 3.1.3. CSS selector
+tagname[attribute='value'] for example input[data='element1']
 ```
 driver.find_element(By.CSS_SELECTOR, "input[data="element1"]) # in html <input data="element1"></input>
 ```
 ### 3.1.4. Xpath
 //tagname[@attribute='value'] for example //input[@data='element1']
+for multiple element you can choose one by using the index: //input[@data='element1'][1]
 ```
 driver.find_element(By.XPATH, "//input[@data='element1']")
 ```
 ### 3.1.5. Classname
+```
+driver.find_element(By.CLASS_NAME, "alert-success")  #in html: <div class="alert-success">
+```
 ### 3.1.6. Linktext
+
+
+## 3.2 Assertions
+
 
 # 4. Frameworks
 ## 4.1. Unittests
