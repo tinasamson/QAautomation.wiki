@@ -49,9 +49,13 @@ Execute your test in the console like this:
 ```
 python example.py
 ```
+# 3. Basic webdriver methods
+maximize_window() : Is to maximize the window
+title : To know the title of the page (tab)
+current_url : To get the url
 
-# 3. Frameworks
-## 3.1. Unittests
+# 4. Frameworks
+## 4.1. Unittests
 If you use Python's unittest module as framework to write test cases then you need to import:
 ```
 import unittest
@@ -88,14 +92,14 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-## 3.2. Pytest
+## 4.2. Pytest
 
-### 3.2.1. Instalation
+### 4.2.1. Instalation
 Run the following command to install pytest:
 ```
 pip install -U pytest
 ```
-### 3.2.2. Integration
+### 4.2.2. Integration
 Create a directory called "tests", inside this folder create an init file. Here we are going to create our tests.
 We create a new file with a method that calls our tests cases and then execute the test case we want. Example:
 ```
