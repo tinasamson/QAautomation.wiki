@@ -50,13 +50,17 @@ Execute your test in the console like this:
 python example.py
 ```
 # 3. Basic webdriver methods
-maximize_window() : Is to maximize the window
-title : To know the title of the page (tab)
-current_url : To get the url
-send_keys(): To type something in a input.
-click(): To click on an element.
-text: To get the text of an element.
-clear(): To delete any text in an input
+
+maximize_window() : Is to maximize the window  
+title : To know the title of the page (tab)  
+current_url : To get the url  
+send_keys(): To type something in a input.  
+click(): To click on an element.  
+text: To get the text of an element.  
+clear(): To delete any text in an input  
+get_attribute() : get attribute of html tag. For example: <input name="email" value="email1"> -> get_attribute("name") = "email"  
+is_selected(): This returns a boolean, if a checkbox is selected or not.  
+is_displayed(): Returns boolean, if element is displayed or not.  if you want to validate it is not displayed, use assert not.  
 
 ## 3.1. Locators:
 ### 3.1.1. ID
@@ -100,6 +104,7 @@ dropdown.select_by_visible_text("Women")      # To select any option based on th
 dropdown.select_by_value()    # to select from a value attribute for example <option value="age"></option>
 ```
 ### 3.2.2. Dynamic dropdown
+When you update value dynamicaly through script, you extract the text using get_attribute("value")
 ```
 driver.find_element(By.ID, "autosuggest").send_keys("Arg")
 sleep.time(2)    # import time
@@ -108,6 +113,22 @@ for country in countries:
   if country.text == "Argentina":
     country.click()
     break
+
+print(driver.find_element(By.ID, "autosuggest").get_attribute("value"))
+```
+## 3.3. Checkbox
+```
+checkboxes = driver.find_elements(By.CSS_SELECTOR, "[type='checkbox']")
+for checkbox in checkboxes:
+  if checkbox.get_attribute("value") == "option2":
+    checkbox.click()
+    assert checkbox.is_selected() #Validates if checkbox is selected
+    break
+```
+## 3.4. Radio button
+```
+radiobuttons = driver.find_elements(By.CSS_SELECTOR, ".radiobutton")
+radiobuttons[2].click()   # Do this if you know the position will not change
 ```
 
 # 4. Frameworks
