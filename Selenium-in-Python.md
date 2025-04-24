@@ -130,6 +130,26 @@ for checkbox in checkboxes:
 radiobuttons = driver.find_elements(By.CSS_SELECTOR, ".radiobutton")
 radiobuttons[2].click()   # Do this if you know the position will not change
 ```
+## 3.5. Handling alert pop-ups
+```
+alert = driver.switch_to.alert
+print(alert.text) # output would be the text of the alert
+alert.accept() # clicks on the button to accept the alert
+alert.dismiss() # clicks on the button to dismiss the alert
+```
+## 3.6. Waits
+### 3.6.1 Implicit waits
+Similar to global timeout. If an element is not shown on page, it will wait a max of 2 seconds for that to show up. If it find the element faster, it is not going to wait that whole 2 seconds. It will not work for find_elements() method because it is plural and will give a list, empty list is also valid but this happens when elements are still loading. In this specific case use time.sleep()
+```
+driver.implicitly_wait(2)
+```
+
+### 3.6.1 Explicit waits
+It is to target a specific element and set exclusively on that element to wait
+```
+wait = WebDriverWait(driver, 10)
+wait.until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, ".buttonInfo")))
+```
 
 # 4. Frameworks
 ## 4.1. Unittests
@@ -137,7 +157,8 @@ If you use Python's unittest module as framework to write test cases then you ne
 ```
 import unittest
 ```
-After importing and creating the new chrome instance (see 2.how to creat first test)
+After import
+ing and creating the new chrome instance (see 2.how to creat first test)
 
 We need to create the first test case and we are going to use the unittest module for that. The only way to tell the unittest module that this is a test case is using Class that is inherited from unittest.TestCase.
 
