@@ -54,6 +54,7 @@ python example.py
 chrome_options = webdriver.ChromeOptions()
 chrome_options.add_argument("headless")   #to run headless
 chrome_options.add_argument("--ignore-certificate-errors")  #To ignore all the certifications errors
+chrome_options.add_argument("--start-maximized") 
 driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()), options=chrome_options)  #to add the options
 ```
 
