@@ -49,6 +49,14 @@ Execute your test in the console like this:
 ```
 python example.py
 ```
+## 2.1. Chromeoptions
+```
+chrome_options = webdriver.ChromeOptions()
+chrome_options.add_argument("headless")   #to run headless
+chrome_options.add_argument("--ignore-certificate-errors")  #To ignore all the certifications errors
+driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()), options=chrome_options)  #to add the options
+```
+
 # 3. Basic webdriver methods
 
 maximize_window() : Is to maximize the window  
@@ -171,6 +179,11 @@ driver.switch_to.window(windowOpened[0]) # switch to parent window/tab
 ```
 driver.switch_to.frame("idOfFrame")
 driver.switch_to.default_content()  #it goes back to default, were driver is originally initiated
+```
+## 3.10. Execute javascript
+```
+driver.execute_script("window.scrollby(0, document.body.scrollHeight);")  #To execute javascript methods to scroll down
+driver.get_screenshot_as_file("screen.png")   #To take a screenshot and save it into a file
 ```
 
 # 4. Frameworks
