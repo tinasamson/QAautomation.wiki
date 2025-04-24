@@ -150,6 +150,28 @@ It is to target a specific element and set exclusively on that element to wait
 wait = WebDriverWait(driver, 10)
 wait.until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, ".buttonInfo")))
 ```
+## 3.7. Action chains
+always write on the end of your method perform()
+```
+action = ActionChains(driver)
+action.click_and_hold(locator)  # it will click on element and it keeps holding on like a long press, usually used in mobile
+action.double_click(locator) # to double click
+action.context_click(locator) # To right click
+action.drag_and_drop()
+action.move_to_element(locator).perform()
+```
+## 3.8. Handling child windows/tabs
+```
+windowOpened = driver.window_handles  #will get all the names of all the windows which are open into a list
+driver.switch_to.window(windowOpened[1]) #switch to the window/tab with name of the tab
+driver.closed()  #only child window/tab would be closed
+driver.switch_to.window(windowOpened[0]) # switch to parent window/tab
+```
+## 3.9. Frames
+```
+driver.switch_to.frame("idOfFrame")
+driver.switch_to.default_content()  #it goes back to default, were driver is originally initiated
+```
 
 # 4. Frameworks
 ## 4.1. Unittests
