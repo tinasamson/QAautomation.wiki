@@ -287,7 +287,7 @@ To skip a test use: @pytest.mark.skip
 To run a test without reporting if it passes or fails: @pytest.mark.xfail
 
 4.2.4. Fixtures
-4.2.4.1. Method fixtures
+4.2.4.1. Method/class fixtures
 This can be use to run pre conditions before or after a method. To execute steps after your test method you have to use the yield keyword
 ```
 @pytest.fixture()
@@ -311,7 +311,7 @@ To run the fixture only before a class and after a class:
 @pytest.fixture(scope="class")
 def setup()
   print("This will execute before my test starts")
-  yield
+  yield                                         
   print("This will execute after my test")
 ```
 4.2.4.2. Data driven fixtures
@@ -344,7 +344,41 @@ def crossBrowser(request)
 def test_crossbroser(crossBrowser):
   print(crossBrowser[1]) #this will run 3 times and print all the users
 ```
+4.2.4.4. Browser instance fixture
+In conftest file:
+```
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
 
+# how to register environment variable - mandatory
+def pytest_addoption(parser):
+  parser.addoption(
+    "--browser_name", action="store", default="chrome", help="default browser instance"
+  )
+
+
+@pytest.fixture(scope="function")
+def browserInstance(request):
+  browser_name = request.config.getoption("browser_name")
+  if browser_name == "chrome":
+    service_obj = Service(ChromeDriverManager().install())
+    driver = webdriver.Chrome(service=service_obj)
+    driver.implicitly_wait(5)
+  elseif browser_name == "firefox":
+    #add firefox driver
+  yield driver      #returns driver
+  driver.close()
+```
+This is how you return the driver to your method:
+```
+def test_example(browserInstance):
+  driver = browserInstance
+```
+To send environment variable (browser_name like the fixture above) in your commands and run your test:
+```
+pytest test_example.py --browser_name chrome 
+```
 4.2.5. Conftest file
 Instead of repeating the same method in different file, you can create a conftest.py file so you can use generic fixture in all your tests.
 
@@ -352,4 +386,8 @@ Instead of repeating the same method in different file, you can create a conftes
 You have to install
 ```
 pip install pytest-html
+```
+To run it:
+```
+pytest --html=report.html -v -s
 ```
