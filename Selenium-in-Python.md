@@ -92,6 +92,7 @@ for multiple element you can choose one by using the index: //input[@data='eleme
 To find text: //buton[text()='Continue']
 ```
 driver.find_element(By.XPATH, "//input[@data='element1']")
+driver.find_element(By.XPATH, "//input[contains(@href='element1')]")
 ```
 ### 3.1.5. Classname
 ```
@@ -186,6 +187,18 @@ driver.switch_to.default_content()  #it goes back to default, were driver is ori
 driver.execute_script("window.scrollby(0, document.body.scrollHeight);")  #To execute javascript methods to scroll down
 driver.get_screenshot_as_file("screen.png")   #To take a screenshot and save it into a file
 ```
+## 3.11. Upload files
+It is important that the button has tag type="file"
+```
+file_input = driver.find_element(By.CSS_SELECTOR, "input[type='file']")
+file_input.send_keys("/home/file.xlxs")
+```
+## 3.12. Generate Xpath for query table data dynamically
+```
+fruit_name = "Apple"
+priceColumn = 4
+driver.find_element(By.XPATH, "//div[text()='"+fruit_name+"']/parent::div/parent::div/div[@id='cell-"+priceColumn+"-undefined']").text
+``` 
 
 # 4. Frameworks
 ## 4.1. Unittests
