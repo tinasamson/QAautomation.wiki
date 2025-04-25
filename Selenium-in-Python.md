@@ -286,8 +286,8 @@ def test_example():
 To skip a test use: @pytest.mark.skip
 To run a test without reporting if it passes or fails: @pytest.mark.xfail
 
-4.2.4. Fixtures
-4.2.4.1. Method/class fixtures
+4.2.4. Fixtures  
+4.2.4.1. Method/class fixtures   
 This can be use to run pre conditions before or after a method. To execute steps after your test method you have to use the yield keyword
 ```
 @pytest.fixture()
@@ -314,7 +314,7 @@ def setup()
   yield                                         
   print("This will execute after my test")
 ```
-4.2.4.2. Data driven fixtures
+4.2.4.2. Data driven fixtures    
 ```
 @pytest.fixture()
 def dataload()
@@ -325,7 +325,8 @@ class Example:
   def test_1(self, dataload):
     print(dataload)
 ```
-4.2.4.3. Data driven parameterization set fixtures
+4.2.4.3. Data driven parameterization set fixtures   
+
 You need to use the request instance when you need to have fixtures with some values available 
 ```
 @pytest.fixture(params=["chrome", "Firefox", "IE"])
@@ -344,7 +345,7 @@ def crossBrowser(request)
 def test_crossbroser(crossBrowser):
   print(crossBrowser[1]) #this will run 3 times and print all the users
 ```
-4.2.4.4. Browser instance fixture
+4.2.4.4. Browser instance fixture  
 In conftest file:
 ```
 from selenium import webdriver
@@ -379,7 +380,7 @@ To send environment variable (browser_name like the fixture above) in your comma
 ```
 pytest test_example.py --browser_name chrome 
 ```
-4.2.5. Conftest file
+4.2.5. Conftest file   
 Instead of repeating the same method in different file, you can create a conftest.py file so you can use generic fixture in all your tests.
 
 4.2.6. HTML report
