@@ -248,7 +248,7 @@ pip install -U pytest
 ```
 ### 4.2.2. Integration
 Create a directory called "tests", inside this folder create an init file. Here we are going to create our tests.
-We create a new file with a method that calls our tests cases and then execute the test case we want. Example:
+We create a new file with a method that calls our tests cases and then execute the test case we want. This file name has to start with test_ and also our method name should start with test_ Example:
 ```
 from tests.test_search import ExampleSearch
 
@@ -269,5 +269,87 @@ class ExampleSearch:
 
 Execute your test in the console like this:
 ```
-pytest example.py
+pytest        # runs all tests
+pytest -v    #Runs all tests with more information, v is for verbose -> more info metadata
+pytest -v -s # To see all the logs in output
+pytest example.py # runs one test
+pytest -k product -v -s #Will run method name execution
+pytest -m smoke #Will run all the test with pytest mark
+```
+4.2.3. Pytest mark
+To mark(tag) some test to run for smoke or for regression. You can use pytest mark in the method:
+```
+@pytest.mark.smoke
+def test_example():
+  print(This is test for smoke testing)
+```
+To skip a test use: @pytest.mark.skip
+To run a test without reporting if it passes or fails: @pytest.mark.xfail
+
+4.2.4. Fixtures
+4.2.4.1. Method fixtures
+This can be use to run pre conditions before or after a method. To execute steps after your test method you have to use the yield keyword
+```
+@pytest.fixture()
+def setup()
+  print("This will execute before my test starts")
+  yield
+  print("This will execute after my test")
+
+def test_example(setup):
+  pass
+```
+To use it in class:
+```
+@pytest.mark.usefixtures("setup")
+class Example:
+  def test_1(self):
+    pass
+```
+To run the fixture only before a class and after a class:
+```
+@pytest.fixture(scope="class")
+def setup()
+  print("This will execute before my test starts")
+  yield
+  print("This will execute after my test")
+```
+4.2.4.2. Data driven fixtures
+```
+@pytest.fixture()
+def dataload()
+  return ["email", "name", "url"]
+
+@pytest.mark.usefixtures("dataload")
+class Example:
+  def test_1(self, dataload):
+    print(dataload)
+```
+4.2.4.3. Data driven parameterization set fixtures
+You need to use the request instance when you need to have fixtures with some values available 
+```
+@pytest.fixture(params=["chrome", "Firefox", "IE"])
+def crossBrowser(request)
+  return request.param
+
+def test_crossbroser(crossBrowser):
+  print(crossBrowser) #this will run 3 times and print the browser name
+```
+How to send multiple values in one run:
+```
+@pytest.fixture(params=[("chrome", "user1"), ("Firefox", "user2), ("IE", "user3")])
+def crossBrowser(request)
+  return request.param
+
+def test_crossbroser(crossBrowser):
+  print(crossBrowser[1]) #this will run 3 times and print all the users
+```
+
+4.2.5. Conftest file
+Instead of repeating the same method in different file, you can create a conftest.py file so you can use generic fixture in all your tests.
+
+4.2.6. HTML report
+You have to install
+```
+pip install pytest-html
 ```
