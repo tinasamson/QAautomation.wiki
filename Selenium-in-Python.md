@@ -392,3 +392,27 @@ To run it:
 ```
 pytest --html=report.html -v -s
 ```
+### 4.2.7. Page object pattern
+One of best practices is to use class for all your methods of a specific page. For example the loginPage:
+```
+class LoginPage:
+  def __init__(self, driver):
+    self.driver = driver
+    self.username_input = (By.ID, "username")
+    self.password_input = (By.Name, "password")
+    self.signin_button_input = (By.ID, "signInButton")
+
+  def login(self):
+          # It doesn´t expect a tuple but two argument, use * to break down the tuple and split into two parameters
+    self.driver.find_element(*self.username_input).send_keys("username")  
+    self.driver.find_element(*self.password_input).send_keys("pass1234")
+    self.driver.find_element(*self.signin_button_input).click()
+```
+You have to call this into your test method:
+```
+def test_e2e():
+  driver = browserInstance()
+  driver.get("url.com")
+  login_page = LoginPage(driver)
+  login_page.login()
+```
