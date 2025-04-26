@@ -533,3 +533,10 @@ pytest -n 2
 ```
 
 ### 4.2.10. Jenkins
+Download the java you need to run jenkins. Then install jenkins. If you allready used an older version of jenkins, clean op everything by deleting everything inside your home/<user>/.jenkins
+How to invoke jenkins in the terminal, in your terminal go were you downloaded your jenkins file:
+```
+java -jar jenkins.war --httpPort=9090
+```
+You will get a password, go to your localhost with port 9090 (can be another httpPort) and put the password. Then install all the necessary plugins. After that create first admin user. After completed the configuration.  
+Create a new item, here we will create our new job (enter job name). Select freeStyle project and click on oke. Our project is locally, so click on advanced and select custom workspace, then enter the path of your project
