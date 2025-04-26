@@ -535,7 +535,7 @@ pytest -n 2
 ### 4.2.10. Jenkins
 #### 4.2.10.1. Instalation and create first job
 
-Download the java you need to run jenkins. Then install jenkins. If you allready used an older version of jenkins, clean op everything by deleting everything inside your home/<user>/.jenkins
+Download the java you need to run jenkins. Then download jenkins. If you allready used an older version of jenkins, clean op everything by deleting everything inside your home/<user>/.jenkins
 How to invoke jenkins in the terminal, in your terminal go were you downloaded your jenkins file:
 ```
 java -jar jenkins.war --httpPort=9090
