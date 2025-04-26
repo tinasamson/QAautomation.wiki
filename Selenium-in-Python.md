@@ -562,6 +562,6 @@ In the configuration, go to the build trigger section here is were you can schec
 were:  
 0 (minutes) - all minutes is 0    
 6 (hour) - at 6am  
-(*) (days of the month) - every day of the month
-(*) (month) - every month
-(*) (days of the week) - every day of the week 
+\* (days of the month) - every day of the month
+\* (month) - every month
+\* (days of the week) - every day of the week 
