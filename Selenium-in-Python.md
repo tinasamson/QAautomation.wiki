@@ -418,3 +418,32 @@ def test_e2e():
   login_page = LoginPage(driver)
   shop_page = login_page.login()    # Save the return page object to new variable
 ```
+### 4.2.8. Writing test data as json format
+
+Create a new json file with this structure:
+```
+{
+  "data": [
+    {
+      "username" = "tester1"
+    },
+    {
+      "username" = "tester2"
+    }
+
+  ]
+}
+```
+To use the data in your test:
+```
+with open(test_data_path) as f:
+  test_data = json.load(f)
+  test_list = test_data["data"]
+
+
+# This fixture expects a list and will run in this example 2 times, the first param is each item inside the list
+@pytest.mark.parametrize("test_list_item", test_list)            
+def test_e2e(browserInstance, test_list_item):
+  LoginPage.login(test_list_item["username"])
+
+```
