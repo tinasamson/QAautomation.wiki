@@ -393,7 +393,7 @@ To run it:
 pytest --html=report.html -v -s
 ```
 ### 4.2.7. Page object pattern
-One of best practices is to use class for all your methods of a specific page. For example the loginPage:
+One of best practices is to use class for all your methods of a specific page. And in every class method you can return the next page object For example the loginPage:
 ```
 class LoginPage:
   def __init__(self, driver):
@@ -403,10 +403,12 @@ class LoginPage:
     self.signin_button_input = (By.ID, "signInButton")
 
   def login(self):
-          # It doesn´t expect a tuple but two argument, use * to break down the tuple and split into two parameters
+          # It doesn´t expect a tuple but two argument,
+          # use * to break down the tuple and split into two parameters
     self.driver.find_element(*self.username_input).send_keys("username")  
     self.driver.find_element(*self.password_input).send_keys("pass1234")
     self.driver.find_element(*self.signin_button_input).click()
+    return ShopPage(self.driver)    # return next page object
 ```
 You have to call this into your test method:
 ```
@@ -414,5 +416,5 @@ def test_e2e():
   driver = browserInstance()
   driver.get("url.com")
   login_page = LoginPage(driver)
-  login_page.login()
+  shop_page = login_page.login()    # Save the return page object to new variable
 ```
