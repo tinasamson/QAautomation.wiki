@@ -554,3 +554,14 @@ cd filename
 pytest --browser_name "$browser" --html=reports/report.html
 ```
 #### 4.2.10.2 schedule ci/cd pipeline in jenkins
+
+In the configuration, go to the build trigger section here is were you can schecule your job. Choose "build periodically". We have to pass the schedule and this has to be a cron expression, for example:
+```
+0 6 * * *
+```
+were:
+0 (minutes) - all minutes is 0  
+6 (hour) - at 6am  
+* (days of the month) - every day of the month
+* (month) - every month
+* (days of the week) - every day of the week 
