@@ -533,10 +533,24 @@ pytest -n 2
 ```
 
 ### 4.2.10. Jenkins
+#### 4.2.10.1. Instalation and create first job
+
 Download the java you need to run jenkins. Then install jenkins. If you allready used an older version of jenkins, clean op everything by deleting everything inside your home/<user>/.jenkins
 How to invoke jenkins in the terminal, in your terminal go were you downloaded your jenkins file:
 ```
 java -jar jenkins.war --httpPort=9090
 ```
 You will get a password, go to your localhost with port 9090 (can be another httpPort) and put the password. Then install all the necessary plugins. After that create first admin user. After completed the configuration.  
-Create a new item, here we will create our new job (enter job name). Select freeStyle project and click on oke. Our project is locally, so click on advanced and select custom workspace, then enter the path of your project
+Create a new item, here we will create our new job (enter job name). Select freeStyle project and click on oke. Our project is locally, so click on advanced and select custom workspace, then enter the path of your project. If your project is on github, select source code management -> git.
+Important: in the build steps section and select "execute shell", enter command:
+``` 
+cd filename
+pytest --browser_name firefox --html=reports/report.html
+```
+After saving, go to the "build now" button in the menu to trigger.
+To add parameters, go to the configuration and in the general section, select "this project is parameterized" and enter param name (example: browser) and param value (example: chrome, firefox). Go to the menu and select "build with parameters" and then you can select which param you are going to choose. Modify your command in the build steps:
+```
+cd filename
+pytest --browser_name "$browser" --html=reports/report.html
+```
+#### 4.2.10.2 schedule ci/cd pipeline in jenkins
