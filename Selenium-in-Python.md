@@ -283,6 +283,13 @@ To mark(tag) some test to run for smoke or for regression. You can use pytest ma
 def test_example():
   print(This is test for smoke testing)
 ```
+You have to create a pytest.ini file to add this smoke tag and avoid warnings in output:
+```
+[pytest]  #important so that it is considered a pytest config file
+asyncio_default_fixture_loop_scope = function   #To eliminate pytestDeprecationWarning
+markers = smoke: This are smoke test
+```
+
 To skip a test use: @pytest.mark.skip
 To run a test without reporting if it passes or fails: @pytest.mark.xfail
 
@@ -391,7 +398,50 @@ pip install pytest-html
 To run it:
 ```
 pytest --html=report.html -v -s
+
+pytest --html reports/reports.html
 ```
+##### 4.2.6.1. Generate screenshots when test fail into html report
+Add this hook into de conftest file:
+```
+import pytest
+driver = none         # create a global driver variable
+
+@pytest.fixture( scope="function" )
+def browserInstance(request):
+    global driver     # Use the global driver variable
+
+
+@pytest.hookimpl( hookwrapper=True )
+def pytest_runtest_makereport(item):
+        """
+        Extends the PyTest Plugin to take and embed screenshot in html report, whenever test fails.
+        :param item:
+        """
+    pytest_html = item.config.pluginmanager.getplugin( 'html' )
+    outcome = yield
+    report = outcome.get_result()
+    extra = getattr( report, 'extra', [] )
+
+    if report.when == 'call' or report.when == "setup":
+        xfail = hasattr( report, 'wasxfail' )
+        if (report.skipped and xfail) or (report.failed and not xfail):
+            reports_dir = os.path.join( os.path.dirname( __file__ ), 'reports' )
+            file_name = os.path.join( reports_dir, report.nodeid.replace( "::", "_" ) + ".png" )
+            print( "file name is " + file_name )
+            _capture_screenshot( file_name )
+            if file_name:
+                html = '<div><img src="%s" alt="screenshot" style="width:304px;height:228px;" ' \
+                       'onclick="window.open(this.src)" align="right"/></div>' % file_name
+                extra.append( pytest_html.extras.html( html ) )
+        report.extras = extra
+
+
+def _capture_screenshot(file_name):
+    driver.get_screenshot_as_file(file_name)   # We are creating global driver variable for this
+```
+
+
 ### 4.2.7. Page object pattern
 One of best practices is to use class for all your methods of a specific page. And in every class method you can return the next page object For example the loginPage:
 ```
@@ -418,6 +468,31 @@ def test_e2e():
   login_page = LoginPage(driver)
   shop_page = login_page.login()    # Save the return page object to new variable
 ```
+
+If there are class methods that are the same in different class, you can create a Utils folder, there create a new file and create a parent class
+```
+class BrowserUtils:
+
+  def __init__(self, driver):
+   self.driver = driver
+
+  def getTitle(self):
+   return self driver.title()
+```
+How to activate the driver into the parent class in your page objects is by using super() and then initialize it with the driver:
+
+```
+class LoginPage(BrowserUtils):
+
+  def __init__(self, driver):
+    super().__init__(driver)
+    self.driver = driver
+  def login(self):
+    pass
+```
+And then I can use the getTitle() method in the method of the test (see above test_e2e) using login_page.getTitle() 
+
+
 ### 4.2.8. Writing test data as json format
 
 Create a new json file with this structure:
@@ -447,3 +522,14 @@ def test_e2e(browserInstance, test_list_item):
   LoginPage.login(test_list_item["username"])
 
 ```
+### 4.2.9. Run test in parallel
+Install this plugin:
+```
+pip install pytest-xdist
+```
+Then run this, to run 2 test in parallel:
+```
+pytest -n 2
+```
+
+### 4.2.10. Jenkins
