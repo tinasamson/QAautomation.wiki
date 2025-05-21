@@ -303,7 +303,7 @@ To open a new context session and make a post call. After that we have to grab t
 ```
 test.beforeAll( async ()=>{
   const apiContext = await request.newContext();
-  const response = await apiContext.post(url, data: data);
+  const response = await apiContext.post(url, data: payload);       //where payload is a dict
   const responseJson = response.json();
   const token = responseJson.token;
 })
@@ -312,3 +312,36 @@ test.beforeAll( async ()=>{
 
 ## 6.1. api assertions
 **expect(response.ok()).toBeTruthy:** Checks whether the response you got is success.  
+
+## 6.2. Isolate API calls from web test logic
+To separate the API call from the rest of the test, we are going to use the Utils folder. There we create a new file called APIUtils.js
+The creation of the context has to be send as a parameter to your APIUtils file, for that we are going to create a constructor. So when you create the object for this class it will pass the apiContext
+```
+APIUtils()
+{
+  constructor(apiContext){
+    this.apiContext = apiContext;
+  }
+  async getToken(){
+
+    // Put here the api call
+    return token;
+  }
+}
+module.exports = {APIUtils};  // we have to export so that the class is globally visible to all the files in the projects 
+```
+This is how you call the utils class methods:
+```
+const {APIUtils} = require('./Utils/APIUtils');  // import Utils class
+
+const apiContext = await request.newContext();
+const apiUtils = new APIUtils(apiContext)  // Create object
+```
+To return multiple values from the utils class, you can create an object (dict) and store each value. Then return the object. For example:
+```
+let response = {}; 
+response.token = this.token
+response.orderId = orderId
+
+return response
+```
