@@ -346,7 +346,8 @@ response.orderId = orderId
 return response
 ```
 
-## 7. Page object pattern
+## 7. Objects
+### 7.1. Page object pattern
 We are going to create a new folder (pageObjects.js), there we are going to create one file for every page. In the constructor we put all our locators so that it will initialized. And we can create class methods to group steps.
 for example loginPage.js:
 ```
@@ -378,3 +379,38 @@ test("login test case", async({page})=> {
 } )
 ```
 We have to put wait when calling the class method in the test.
+
+### 7.2. Page Object Manager
+This is used when you have to create multiple objects inside one single test. So we can create a new file with all this objects and use this file.
+```
+const {LoginPage} = require(../pageObject/LoginPage.js);
+// other class
+
+class POManager{
+
+  constructor(page){
+    this.page = page;
+    this.loginPage = new LoginPage(this.page);
+    // other page objects
+  }
+
+  getLoginPage(){
+
+    return this.loginPage;
+  }
+
+  // Other methods
+}
+module.exports = {POManager};
+```
+then in the test file:
+
+```
+const {POManager} = require(../pageObject/POManager.js);
+
+test("login test case", async({page})=> {
+  const poManager = new POManager(page);
+  const loginPage = poManager.getLoginPage();
+  await loginPage.validLogin(email, password);
+} )
+```
