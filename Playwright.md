@@ -345,3 +345,36 @@ response.orderId = orderId
 
 return response
 ```
+
+## 7. Page object pattern
+We are going to create a new folder (pageObjects.js), there we are going to create one file for every page. In the constructor we put all our locators so that it will initialized. And we can create class methods to group steps.
+for example loginPage.js:
+```
+class LoginPage {
+
+  constructor(page){
+    this.page = page;
+    this.userName = page.locator(".user-name");
+    this.password = page.locator(".password");
+    this.signInButton = page.locator(".login-button");
+  }
+
+  async validLogin(username, password){
+    await this.userName.type(username);
+    await this.password.type(password);
+    await this.signInButton.click(); 
+  }
+}
+module.exports = {LoginPage}
+```
+The data should come from the test, don´t add this to the pageObject file. For chaining, you don´t separate the sublocator
+Then we call this in the test file:
+```
+const {LoginPage} = require(../pageObject/LoginPage.js);
+
+test("login test case", async({page})=> {
+  const loginPage = new LoginPage(page);
+  await loginPage.validLogin(email, password);
+} )
+```
+We have to put wait when calling the class method in the test.
