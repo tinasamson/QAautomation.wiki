@@ -346,7 +346,7 @@ response.orderId = orderId
 return response
 ```
 
-# 7. Objects
+# 7. Page Objects Pattern & Data driven parameterization
 ## 7.1. Page object pattern
 We are going to create a new folder (pageObjects.js), there we are going to create one file for every page. In the constructor we put all our locators so that it will initialized. And we can create class methods to group steps.
 for example loginPage.js:
@@ -413,4 +413,74 @@ test("login test case", async({page})=> {
   const loginPage = poManager.getLoginPage();
   await loginPage.validLogin(email, password);
 } )
+```
+
+## 7.3. Data driven parameterization with JSON
+To organize data, we can use the Utils folder or create a new Data folder. We then create a new json file:
+```
+{
+  "username": "tester",
+  "password": "password123"
+}
+```
+We call this into out test file and it is important: JSON -> string -> JS object
+```
+const dataSet = JSON.parse(JSON.stringify(require(../utils/testData.json)));
+
+test("login test case", async({page})=> {
+  ....
+  await loginPage(dataSet.username, dataSet.password);
+} );
+```
+If your test need to be parameterized (to repeat same test with different datasets) then we have to make the JSON into an array like this:
+```
+[
+  {
+    "username": "tester",
+    "password": "password123"
+  },
+  {
+    "username": "tester2",
+    "password": "password1234"
+  }
+]
+```
+To have dynamically test titles so we can differentiate tests, we do that with ${data}.
+NOTE: It is not possible to run tests with the same title, they have to be unique.
+We use this in out test file like this:
+```
+const dataSet = JSON.parse(JSON.stringify(require(../utils/testData.json)));
+
+for(const data of dataSet){
+  test(`login test case for user: ${data.username}`, async({page})=> {
+    ....
+    await loginPage(data.username, data.password);
+  });
+}
+```
+## 7.4. Fixture for data
+Important: It is not possible to do parameterization when sending data as fixtures.
+We can customize our test behaviour by adding a fixture, this will extend its existing behaviour. We create a new file inside Utils called test-base.js. All the customized options goes inside the curly braces.
+```
+const base = require('@playwright/test');
+
+exports.customTest = base.test.extend(                    
+ {
+   testDataLogin : {
+     username: "tester2",
+     password: "password1234"
+   }
+ }
+)     
+```
+We are exporting a property called test that is available for all our files. We use this in our test file like this:
+```
+const {test, expect} = require('@playwright/test');
+const {customTest} = require('../utils/test-base');
+
+customTest(`login test case with fixtures`, async({page, testDataLogin})=> {
+    ....
+    await loginPage(testDataLogin.username, testDataLogin.password);
+  });
+
 ```
