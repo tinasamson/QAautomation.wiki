@@ -348,7 +348,7 @@ return response
 
 # 7. Page Objects Pattern & Data driven parameterization
 ## 7.1. Page object pattern
-We are going to create a new folder (pageObjects.js), there we are going to create one file for every page. In the constructor we put all our locators so that it will initialized. And we can create class methods to group steps.
+We are going to create a new folder (pageObjects), there we are going to create one file for every page. In the constructor we put all our locators so that it will initialized. And we can create class methods to group steps.
 for example loginPage.js:
 ```
 class LoginPage {
